@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Teachable Machine Image Classifier</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest"></script>
+</head>
+<body>
+  <h2>Image Classifier (Happy / Sad / Neutral)</h2>
+
+  <button onclick="start()">Start Webcam</button>
+  <br><br>
+
+  <video id="webcam" width="300" autoplay></video>
+  <h3 id="result">Waiting...</h3>
+
+<script>
+  const modelURL = "https://teachablemachine.withgoogle.com/models/WGo52VAjI/model.json";
+  let model;
+
+  async function start() {
+    model = await tf.loadGraphModel(modelURL);
+
+    const webcam = document.getElementById("webcam");
+    const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+    webcam.srcObject = stream;
+
+    while (true) {
+      const img = tf.browser.fromPixels(webcam)
+        .resizeNearestNeighbor([224, 224])
+        .toFloat()
+        .expandDims();
+
+      const prediction = await model.predict(img).data();
+      const classes = ["Happy Face", "Sad Face", "Neutral Face"];
+
+      const index = prediction.indexOf(Math.max(...prediction));
+      document.getElementById("result").innerText =
+        "Prediction: " + classes[index];
+
+      await tf.nextFrame();
+    }
+  }
+</script>
+</body>
+</html>
