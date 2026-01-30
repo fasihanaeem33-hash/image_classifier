@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Teachable Machine Image Classifier</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest"></script>
+</head>
+<body>
+  <main>
+    <h1>Image Classifier (Happy / Sad / Neutral)</h1>
+
+    <div class="controls">
+      <button id="startBtn">Start Webcam</button>
+      <button id="stopBtn" disabled>Stop Webcam</button>
+    </div>
+
+    <div class="stage">
+      <video id="webcam" width="320" height="240" autoplay playsinline></video>
+      <div id="result">Waiting...</div>
+    </div>
+
+    <ul id="probs" class="probs"></ul>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
